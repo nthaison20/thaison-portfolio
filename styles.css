@@ -139,11 +139,39 @@ header.nav{
   pointer-events:none;
 }
 .hero .wrap{position:relative;}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:52px;align-items:center;}
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 320px;
+  grid-template-areas:
+    "eyebrow photo"
+    "title   photo"
+    "lede    photo"
+    "spec    photo"
+    "cta     photo";
+  column-gap:52px;row-gap:0;
+  align-items:center;
+}
+.hero-grid > .eyebrow{grid-area:eyebrow;}
+.hero-grid > h1{grid-area:title;}
+.hero-grid > .lede{grid-area:lede;}
+.hero-grid > .spec{grid-area:spec;}
+.hero-grid > .cta-row{grid-area:cta;}
+.hero-photo{grid-area:photo;align-self:center;}
 .hero-photo img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);}
-@media (max-width:760px){
-  .hero-grid{grid-template-columns:1fr;gap:36px;}
-  .hero-photo{order:-1;}
+/* stack at 900px, not 760px — two columns crush the headline on tablets.
+   Photo slots between the headline and the paragraph. */
+@media (max-width:900px){
+  .hero-grid{
+    grid-template-columns:1fr;
+    grid-template-areas:
+      "eyebrow"
+      "title"
+      "photo"
+      "lede"
+      "spec"
+      "cta";
+  }
+  .hero-photo{margin:8px 0 32px;}
   .hero-photo img{max-width:300px;}
 }
 .hero h1{
