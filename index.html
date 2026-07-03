@@ -12,297 +12,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-<style>
-  :root{
-    --paper:#EEF1F6;
-    --paper-2:#E4E9F1;
-    --card:#F8FAFD;
-    --ink:#131A2D;
-    --muted:#586079;
-    --line:#C5CFDE;
-    --accent:#2747E0;
-    --accent-2:#1A2FA8;
-    --accent-tint:rgba(39,71,224,0.08);
-    --maxw:1080px;
-    --display:'Space Grotesk',sans-serif;
-    --body:'Inter',sans-serif;
-    --mono:'JetBrains Mono',ui-monospace,monospace;
-  }
-
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
-
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--body);
-    font-size:17px;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  a{color:inherit;}
-  img{max-width:100%;display:block;}
-
-  /* ---------- shared ---------- */
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
-  .eyebrow{
-    font-family:var(--mono);
-    font-size:.72rem;
-    letter-spacing:.16em;
-    text-transform:uppercase;
-    color:var(--accent);
-    margin:0 0 18px;
-  }
-  .section{padding:92px 0;border-top:1px solid var(--line);}
-  .section-head{max-width:640px;margin-bottom:54px;}
-  .section-head h2{
-    font-family:var(--display);
-    font-weight:600;
-    font-size:clamp(1.7rem,3.6vw,2.5rem);
-    line-height:1.1;
-    letter-spacing:-.02em;
-    margin:0 0 14px;
-  }
-  .section-head p{margin:0;color:var(--muted);font-size:1.02rem;}
-
-  /* ---------- nav ---------- */
-  header.nav{
-    position:sticky;top:0;z-index:50;
-    background:rgba(238,241,246,.82);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{
-    max-width:var(--maxw);margin:0 auto;padding:14px 28px;
-    display:flex;align-items:center;justify-content:space-between;gap:16px;
-  }
-  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:600;}
-  .monogram{
-    width:32px;height:32px;border-radius:7px;background:var(--ink);color:var(--accent);
-    font-family:var(--mono);font-weight:700;font-size:.85rem;
-    display:grid;place-items:center;flex:none;
-  }
-  .brand span{font-family:var(--mono);font-size:.85rem;letter-spacing:.02em;}
-  .nav-links{display:flex;align-items:center;gap:26px;}
-  .nav-links a{
-    text-decoration:none;font-family:var(--mono);font-size:.78rem;
-    letter-spacing:.04em;color:var(--muted);transition:color .15s;
-  }
-  .nav-links a:hover{color:var(--ink);}
-  .nav-social{display:flex;align-items:center;gap:14px;}
-  .nav-social a{color:var(--muted);display:grid;place-items:center;transition:color .15s;}
-  .nav-social a:hover{color:var(--accent);}
-  .nav-social svg{width:19px;height:19px;}
-  @media (max-width:760px){
-    .nav-links{display:none;}
-  }
-
-  /* ---------- hero ---------- */
-  .hero{
-    position:relative;overflow:hidden;
-    padding:110px 0 96px;
-    border-bottom:1px solid var(--line);
-  }
-  .hero::before{
-    content:"";position:absolute;inset:0;
-    background-image:
-      linear-gradient(var(--line) 1px,transparent 1px),
-      linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:46px 46px;
-    opacity:.35;
-    -webkit-mask-image:radial-gradient(ellipse 80% 70% at 30% 20%,#000 0%,transparent 75%);
-    mask-image:radial-gradient(ellipse 80% 70% at 30% 20%,#000 0%,transparent 75%);
-    pointer-events:none;
-  }
-  .hero .wrap{position:relative;}
-  .hero h1{
-    font-family:var(--display);
-    font-weight:700;
-    font-size:clamp(2.3rem,6.2vw,4.05rem);
-    line-height:1.04;
-    letter-spacing:-.03em;
-    margin:0 0 22px;
-    max-width:16ch;
-  }
-  .hero h1 .accent{color:var(--accent);}
-  .hero .lede{
-    font-size:clamp(1.05rem,2.2vw,1.28rem);
-    color:var(--muted);
-    max-width:54ch;
-    margin:0 0 36px;
-  }
-  .hero .lede strong{color:var(--ink);font-weight:600;}
-
-  /* spec block — the signature metadata header */
-  .spec{
-    display:flex;flex-wrap:wrap;gap:0;
-    border:1px solid var(--line);border-radius:10px;
-    background:var(--card);
-    overflow:hidden;
-    margin-bottom:38px;
-    max-width:760px;
-  }
-  .spec div{
-    flex:1 1 200px;
-    padding:15px 20px;
-    border-right:1px solid var(--line);
-  }
-  .spec div:last-child{border-right:none;}
-  .spec dt{
-    font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--muted);margin:0 0 5px;
-  }
-  .spec dd{margin:0;font-weight:600;font-size:.92rem;}
-  @media (max-width:620px){
-    .spec div{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--line);}
-    .spec div:last-child{border-bottom:none;}
-  }
-
-  .cta-row{display:flex;flex-wrap:wrap;gap:14px;}
-  .btn{
-    font-family:var(--mono);font-size:.82rem;letter-spacing:.03em;
-    text-decoration:none;padding:13px 22px;border-radius:8px;
-    display:inline-flex;align-items:center;gap:9px;
-    transition:transform .12s,background .15s,border-color .15s;
-  }
-  .btn-primary{background:var(--accent);color:#fff;border:1px solid var(--accent);}
-  .btn-primary:hover{background:var(--accent-2);border-color:var(--accent-2);}
-  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);}
-  .btn-ghost:hover{border-color:var(--ink);}
-  .btn:active{transform:translateY(1px);}
-
-  /* ---------- work ---------- */
-  .work-grid{display:grid;gap:26px;}
-  .card{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:30px 30px 26px;
-    transition:border-color .18s,box-shadow .18s,transform .18s;
-  }
-  .card:hover{
-    border-color:var(--accent);
-    box-shadow:0 10px 34px -22px rgba(19,26,45,.45);
-  }
-  .card-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;}
-  .card .kind{
-    font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--accent);
-  }
-  .card .tag-lead{
-    font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;
-  }
-  .card h3{
-    font-family:var(--display);font-weight:600;font-size:1.5rem;
-    letter-spacing:-.015em;margin:0 0 4px;
-  }
-  .card .one-line{color:var(--muted);margin:0 0 22px;font-size:1rem;}
-
-  .field{margin:0 0 16px;}
-  .field .label{
-    font-family:var(--mono);font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;
-    color:var(--muted);margin:0 0 5px;
-  }
-  .field p{margin:0;font-size:.97rem;}
-
-  .change{
-    border-left:3px solid var(--accent);
-    background:var(--accent-tint);
-    border-radius:0 8px 8px 0;
-    padding:12px 16px;
-    margin:20px 0 22px;
-  }
-  .change .label{color:var(--accent);}
-  .change p{font-style:italic;color:var(--ink);font-size:.95rem;}
-
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;}
-  .chip{
-    font-family:var(--mono);font-size:.68rem;letter-spacing:.02em;
-    background:var(--paper-2);border:1px solid var(--line);border-radius:6px;
-    padding:5px 10px;color:var(--ink);
-  }
-  .card-links{display:flex;flex-wrap:wrap;gap:18px;align-items:center;}
-  .lnk{
-    font-family:var(--mono);font-size:.8rem;text-decoration:none;color:var(--accent);
-    display:inline-flex;align-items:center;gap:7px;border-bottom:1px solid transparent;
-    padding-bottom:1px;transition:border-color .15s;
-  }
-  .lnk:hover{border-color:var(--accent);}
-  .lnk.muted{color:var(--muted);}
-  .lnk.muted:hover{border-color:var(--muted);}
-  .local-note{
-    font-family:var(--mono);font-size:.72rem;color:var(--muted);
-  }
-
-  @media (min-width:860px){
-    .work-grid.co-lead{grid-template-columns:1fr 1fr;}
-    .card.third{grid-column:1 / -1;}
-    .card.third .card-body{max-width:none;}
-  }
-
-  /* ---------- mentoring ---------- */
-  #mentoring{background:var(--paper-2);}
-  .mentor-grid{display:grid;gap:22px;}
-  @media (min-width:760px){.mentor-grid{grid-template-columns:1.3fr 1fr;}}
-  .mentor{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;
-  }
-  .mentor .role{
-    display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;
-  }
-  .mentor h3{font-family:var(--display);font-weight:600;font-size:1.3rem;margin:0;letter-spacing:-.01em;}
-  .mentor .meta{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.04em;}
-  .mentor p{margin:0;color:var(--ink);font-size:1rem;}
-  .mentor p + p{margin-top:12px;}
-  .pullquote{
-    font-family:var(--display);font-weight:500;font-style:normal;
-    font-size:1.05rem;line-height:1.5;color:var(--ink);
-    border-left:3px solid var(--accent);padding-left:18px;margin:18px 0 0;
-  }
-
-  /* ---------- process ---------- */
-  .steps{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
-  @media (min-width:760px){.steps{grid-template-columns:repeat(3,1fr);}}
-  .step{background:var(--card);padding:28px 26px;}
-  .step .num{
-    font-family:var(--mono);font-size:.72rem;color:var(--accent);letter-spacing:.1em;margin:0 0 14px;
-    display:flex;align-items:center;gap:10px;
-  }
-  .step .num::after{content:"";height:1px;flex:1;background:var(--line);}
-  .step h3{font-family:var(--display);font-weight:600;font-size:1.15rem;margin:0 0 9px;letter-spacing:-.01em;}
-  .step p{margin:0;color:var(--muted);font-size:.95rem;}
-
-  /* ---------- contact ---------- */
-  #contact{text-align:center;}
-  #contact .section-head{margin:0 auto 40px;}
-  #contact h2{font-size:clamp(1.9rem,4.5vw,2.9rem);}
-  .contact-links{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;}
-  .contact-links .btn{font-size:.85rem;}
-
-  /* ---------- footer ---------- */
-  footer.foot{
-    border-top:1px solid var(--line);
-    padding:30px 0;
-  }
-  .foot-inner{
-    max-width:var(--maxw);margin:0 auto;padding:0 28px;
-    display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
-    font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.03em;
-  }
-
-  /* ---------- reveal ---------- */
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
-  .reveal.in{opacity:1;transform:none;}
-  @media (prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none;}
-  }
-
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px;}
-</style>
+<meta name="color-scheme" content="light dark" />
+<script>
+  // Set theme before first paint — no white flash for dark-system visitors
+  (function(){
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch(e){}
+    if (t !== "light" && t !== "dark") {
+      t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
@@ -326,26 +48,36 @@
       <a href="https://www.linkedin.com/in/thaison-nguyen/" aria-label="LinkedIn" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04s-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.8 0 0 .78 0 1.74v20.52C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.74V1.74C24 .78 23.2 0 22.22 0Z"/></svg>
       </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
     </div>
   </div>
 </header>
 
+<main>
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
-  <div class="wrap">
-    <p class="eyebrow">Portfolio // Thaison Nguyen</p>
-    <h1>I build software end-to-end — then <span class="accent">teach people</span> to use it.</h1>
-    <p class="lede">Early-career builder and STEM mentor in Northern Virginia. I scope and ship real software — <strong>a conversational music recommender, an AI-assisted resume tool, a racing game written from scratch</strong> — and I run hands-on 3D-printing and design workshops for kids aged 5 to 15.</p>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Portfolio // Thaison Nguyen</p>
+      <h1>I build software end-to-end — then <span class="accent">teach people</span> to use it.</h1>
+      <p class="lede">Early-career builder and STEM mentor in Northern Virginia. I scope and ship real software — <strong>a conversational music recommender, an AI-assisted resume tool, a racing game written from scratch</strong> — and I run hands-on STEM workshops — 3D printing, retro gaming, and robotics — for kids aged 5 to 15.</p>
 
-    <dl class="spec">
-      <div><dt>Role</dt><dd>Builder + STEM mentor</dd></div>
-      <div><dt>Focus</dt><dd>Software &amp; applied tech</dd></div>
-      <div><dt>Based</dt><dd>Northern Virginia, US</dd></div>
-    </dl>
+      <dl class="spec">
+        <div><dt>Role</dt><dd>Builder + STEM mentor</dd></div>
+        <div><dt>Focus</dt><dd>Software &amp; applied tech</dd></div>
+        <div><dt>Based</dt><dd>Northern Virginia, US</dd></div>
+      </dl>
 
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#work">See the work →</a>
-      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#work">See the work →</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="assets/headshot.webp" alt="Thaison Nguyen" width="640" height="800" />
     </div>
   </div>
 </section>
@@ -354,7 +86,7 @@
 <section class="section" id="work">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">Selected work</p>
+      <p class="eyebrow"><span class="idx">01</span> // Selected work</p>
       <h2>Things I scoped, shipped, and can talk about honestly.</h2>
       <p>Each one started as a written spec before any code. Here's what it does, how it came together, and what I'd change — including the parts that didn't go to plan.</p>
     </div>
@@ -456,7 +188,7 @@
 <section class="section" id="mentoring">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">Mentoring &amp; community</p>
+      <p class="eyebrow"><span class="idx">02</span> // Mentoring &amp; community</p>
       <h2>The other half of the work: teaching people who aren't technical.</h2>
       <p>The instinct is the same whether I'm writing a tool or standing in front of a class — make technology usable by people who didn't build it.</p>
     </div>
@@ -465,18 +197,19 @@
       <div class="mentor reveal">
         <div class="role">
           <h3>STEM Mentor — Stemality</h3>
-          <span class="meta">1 year · ages 5–15</span>
+          <span class="meta">1 year · 50+ students · ages 5–15</span>
         </div>
-        <p>I lead 3D-printing and design workshops for groups of 10–15 students, walking them through Tinkercad from a blank screen to a model they can actually print on a Bambu Lab printer. The hard part is never the printer — it's explaining a spatial, technical idea to a five-year-old and a fifteen-year-old in the same room, and reading the faces to catch who's lost before they check out.</p>
+        <p>I've worked with 50+ students across three workshop tracks — 3D printing and design, retro gaming, and VEX GO robotics. In the printing workshops I walk groups of 10–15 through Tinkercad, from a blank screen to a model they can actually print on a Bambu Lab printer. The hard part is never the printer — it's explaining a spatial, technical idea to a five-year-old and a fifteen-year-old in the same room, and reading the faces to catch who's lost before they check out.</p>
         <p class="pullquote">My job isn't done when the print works — it's done when a kid can explain to the next kid how they made it.</p>
+        <p>The retro gaming workshop closes a loop for me — I built my own retro racing game from scratch, and now I get to show kids how the games they love actually work.</p>
       </div>
 
       <div class="mentor reveal">
         <div class="role">
-          <h3>Youth Soccer Coach</h3>
-          <span class="meta">Community</span>
+          <h3>Youth Soccer Coach — NVSC</h3>
+          <span class="meta">Club community</span>
         </div>
-        <p>Coaching young players in communication, patience, and steady improvement — translating "what to do" into "why," for an audience that learns by doing. It's the same skill as the workshops in a different setting: keep a group engaged, meet each kid where they are, get everyone a little better.</p>
+        <p>I played club soccer at NVSC growing up — now I coach there, and still play pickup whenever I can. It's the same skill as the workshops in a different setting: translating "what to do" into "why," keeping a group engaged, meeting each kid where they are, and getting everyone a little better.</p>
       </div>
     </div>
   </div>
@@ -486,7 +219,7 @@
 <section class="section" id="process">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">How I work</p>
+      <p class="eyebrow"><span class="idx">03</span> // How I work</p>
       <h2>Spec first. Build iteratively. Hand it off so it survives me.</h2>
     </div>
 
@@ -514,7 +247,7 @@
 <section class="section" id="contact">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">Get in touch</p>
+      <p class="eyebrow"><span class="idx">04</span> // Get in touch</p>
       <h2>Let's talk.</h2>
       <p style="margin-left:auto;margin-right:auto;">Open to early-career software and applied-tech roles — building, teaching, or both.</p>
     </div>
@@ -525,6 +258,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer class="foot">
   <div class="foot-inner">
@@ -547,6 +281,37 @@
       });
     },{threshold:.12});
     els.forEach(function(e){io.observe(e);});
+  })();
+
+  // Theme toggle — persists choice; follows system until the visitor picks one
+  (function(){
+    var btn = document.getElementById('theme-toggle');
+    if(!btn) return;
+    var root = document.documentElement;
+    function setLabel(){
+      var dark = root.getAttribute('data-theme') === 'dark';
+      btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+    setLabel();
+    btn.addEventListener('click', function(){
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch(e){}
+      setLabel();
+    });
+    if (window.matchMedia) {
+      var mq = matchMedia('(prefers-color-scheme: dark)');
+      var onSystemChange = function(e){
+        var stored = null;
+        try { stored = localStorage.getItem('theme'); } catch(err){}
+        if (stored !== 'light' && stored !== 'dark') {
+          root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+          setLabel();
+        }
+      };
+      if (mq.addEventListener) { mq.addEventListener('change', onSystemChange); }
+      else if (mq.addListener) { mq.addListener(onSystemChange); }
+    }
   })();
 </script>
 </body>
