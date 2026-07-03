@@ -92,7 +92,7 @@
     <div class="work-grid co-lead">
 
       <!-- Spotify (co-lead) -->
-      <article class="card reveal">
+      <article class="card reveal" data-href="https://github.com/nthaison20/spotify-recommender">
         <div class="card-top">
           <span class="kind">AI-assisted app</span>
           <span class="tag-lead">Lead project</span>
@@ -123,7 +123,7 @@
       </article>
 
       <!-- Resume Revisor (co-lead) -->
-      <article class="card reveal">
+      <article class="card reveal" data-href="https://resumerevisor.netlify.app">
         <div class="card-top">
           <span class="kind">Full-stack AI app</span>
           <span class="tag-lead">Lead project</span>
@@ -154,7 +154,7 @@
       </article>
 
       <!-- Formula Retro GP (third) -->
-      <article class="card third reveal">
+      <article class="card third reveal" data-href="https://capstoneprojectite170.netlify.app/projects/formula-retro-gp/">
         <div class="card-top">
           <span class="kind">Game · built from scratch</span>
         </div>
@@ -279,6 +279,19 @@
       });
     },{threshold:.12});
     els.forEach(function(e){io.observe(e);});
+  })();
+
+  // Clickable work cards — whole card opens the project; inner links keep their own targets.
+  // Keyboard users already reach the same URL via the card's visible link, so no extra tab stop.
+  (function(){
+    document.querySelectorAll('.card[data-href]').forEach(function(card){
+      card.addEventListener('click', function(e){
+        if (e.target.closest('a')) return;
+        var sel = window.getSelection();
+        if (sel && sel.toString()) return;
+        window.open(card.getAttribute('data-href'), '_blank', 'noopener');
+      });
+    });
   })();
 
   // Theme toggle — persists choice; follows system until the visitor picks one
