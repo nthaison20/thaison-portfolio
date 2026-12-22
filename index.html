@@ -3,327 +3,203 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Thaison Nguyen — Builder & STEM Mentor</title>
-<meta name="description" content="Early-career builder and STEM mentor in Northern Virginia. I build software end-to-end — then teach people to use it." />
-<meta property="og:title" content="Thaison Nguyen — Builder & STEM Mentor" />
-<meta property="og:description" content="I build software end-to-end — then teach people to use it." />
+<title>Thaison Nguyen: IT student who builds things and teaches people to use them</title>
+<meta name="description" content="IT student at George Mason, class of 2028. Try my handheld badge in your browser. Looking for a summer 2027 internship in solutions, support or IT." />
+<meta property="og:title" content="Thaison Nguyen" />
+<meta property="og:description" content="This is my name badge. Press the buttons." />
 <meta property="og:type" content="website" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23131A2D'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' fill='%232747E0' text-anchor='middle' font-weight='700'%3ETN%3C/text%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-<meta name="color-scheme" content="light dark" />
-<script>
-  // Set theme before first paint — no white flash for dark-system visitors
-  (function(){
-    var t = null;
-    try { t = localStorage.getItem("theme"); } catch(e){}
-    if (t !== "light" && t !== "dark") {
-      t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
-    }
-    document.documentElement.setAttribute("data-theme", t);
-  })();
-</script>
+<meta property="og:url" content="https://thaison-nguyen-portfolio.netlify.app/" />
+<meta property="og:image" content="https://thaison-nguyen-portfolio.netlify.app/assets/share.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Thaison’s name badge, a small handheld computer showing a menu of pixel icons" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://thaison-nguyen-portfolio.netlify.app/" />
+<meta name="theme-color" content="#006c6c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006c6c'/%3E%3Crect x='5' y='6' width='22' height='20' fill='%23c0c0c0'/%3E%3Crect x='7' y='8' width='18' height='5' fill='%23000080'/%3E%3Crect x='7' y='14' width='18' height='10' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="preload" href="assets/fonts/jersey-15.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ============ NAV ============ -->
-<header class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="#top">
-      <span class="monogram">TN</span>
-      <span>Thaison Nguyen</span>
-    </a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#mentoring">Mentoring</a>
-      <a href="#process">Process</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="nav-social">
-      <a href="https://github.com/nthaison20" aria-label="GitHub" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.8 1.7 2.6 1.2.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11.2 11.2 0 0 1 5.8 0C17.5 6 18.5 6.3 18.5 6.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg>
-      </a>
-      <a href="https://www.linkedin.com/in/thaison-nguyen/" aria-label="LinkedIn" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04s-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.8 0 0 .78 0 1.74v20.52C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.74V1.74C24 .78 23.2 0 22.22 0Z"/></svg>
-      </a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      </button>
-    </div>
+<header class="nav" id="top">
+  <a class="label" href="#top">Thaison Nguyen</a>
+  <nav aria-label="Sections">
+    <a href="#experience">Experience</a>
+    <a href="#badge">Badge</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="social">
+    <a href="https://github.com/nthaison20" aria-label="GitHub (opens in a new tab)" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.8 1.7 2.6 1.2.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11.2 11.2 0 0 1 5.8 0C17.5 6 18.5 6.3 18.5 6.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg></a>
+    <a href="https://www.linkedin.com/in/thaison-nguyen/" aria-label="LinkedIn (opens in a new tab)" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04s-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.8 0 0 .78 0 1.74v20.52C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.74V1.74C24 .78 23.2 0 22.22 0Z"/></svg></a>
   </div>
 </header>
 
-<main>
+<main id="main">
+
 <!-- ============ HERO ============ -->
-<section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <p class="eyebrow">Portfolio // Thaison Nguyen</p>
-    <h1>I build software end-to-end — then <span class="accent">teach people</span> to use it.</h1>
-    <div class="hero-photo">
-      <img src="assets/headshot.webp" alt="Thaison Nguyen" width="640" height="800" />
+<section class="hero">
+  <h1>This is my name badge. Press the buttons.</h1>
+  <figure class="device" id="device">
+    <div class="case" role="group" aria-label="Badge">
+      <img class="screen" src="assets/badge/menu-1.webp" width="960" height="720" alt="The badge’s menu, with icons for its apps" />
+      <div class="keys keys-abc">
+        <button type="button" data-key="a" aria-label="A: previous app">A</button>
+        <button type="button" data-key="b" aria-label="B: open">B</button>
+        <button type="button" data-key="c" aria-label="C: next app">C</button>
+      </div>
+      <div class="keys keys-ud">
+        <button type="button" data-key="up" aria-label="Up a row">▲</button>
+        <button type="button" data-key="down" aria-label="Down a row">▼</button>
+      </div>
     </div>
-    <p class="lede">Early-career builder and STEM mentor in Northern Virginia. I scope and ship real software — <strong>a conversational music recommender, an AI-assisted resume tool, a racing game written from scratch</strong> — and I run hands-on STEM workshops — 3D printing, retro gaming, and robotics — for kids aged 5 to 15.</p>
+    <figcaption>
+      <p class="hint"><span id="hint">A and C move, B opens. The first three apps work here.</span> <button type="button" class="home-key" hidden>Back to the menu</button></p>
+      <noscript><p>The buttons need JavaScript, which is off in this browser. The rest of the page works without it.</p></noscript>
+    </figcaption>
+    <p class="sr" id="screen-name" aria-live="polite"></p>
+  </figure>
+  <div class="paper note">
+    <figure class="photo"><img src="assets/headshot.webp" width="640" height="800" alt="Thaison Nguyen" /></figure>
+    <div>
+    <p>I’m Thaison Nguyen, an IT student at George Mason, class of 2028. I’m looking for a summer 2027 internship in solutions, support or IT.</p>
+    <p>I’m in Northern Virginia and open to moving.</p>
+    </div>
+    <p class="links"><a class="btn" href="mailto:nthaison20@gmail.com">Email me</a> <a href="#badge">See how it works</a></p>
+  </div>
+  <p class="fine">This is a recreation of my real badge. Contrail replays airline flights recorded around Dulles Airport on December 22, 2026. Roadwatch uses sample incidents and drawn camera views. Desk Radio plays live stations.</p>
+</section>
 
-    <dl class="spec">
-      <div><dt>Role</dt><dd>Builder + STEM mentor</dd></div>
-      <div><dt>Focus</dt><dd>Software &amp; applied tech</dd></div>
-      <div><dt>Based</dt><dd>Northern Virginia, US</dd></div>
-    </dl>
-
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#work">See the work →</a>
-      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="intro tight"><h2>Experience</h2></div>
+  <div class="paper sheet people">
+    <i class="ico side k19" aria-hidden="true"></i><i class="ico walker k7" aria-hidden="true"></i>
+    <div class="copy">
+      <ul class="jobs" role="list">
+        <li id="teaching"><h3>STEM mentor, Stemality</h3><p class="when">September 2025 to now</p><p>I’ve taught more than 50 students, ages 5 to 15, in coding, AI, 3D printing, retro gaming and VEX GO robotics. In the printing workshops, I take groups of 10 to 15 from a blank screen to a model they can print.</p><p class="quote">My job isn’t done when the print works. It’s done when a kid can explain to the next kid how they made it.</p><p class="links"><a href="mailto:nthaison20@gmail.com?subject=Teaching">Email me about teaching</a></p></li>
+        <li><h3>Manager, Gossip Nails Spa</h3><p class="when">October 2016 to June 2025</p><p>I kept the Wi-Fi and booking software running, managed the schedule and looked after customers.</p></li>
+        <li><h3>President, Asian Student Association</h3><p class="when">NVCC Annandale, August 2024 to May 2025</p><p>I led a club of more than 100 members, ran 10+ events a semester and raised participation by 30%. I was vice president the year before.</p></li>
+        <li><h3>Hackathons</h3><p class="when">2023 and 2025</p><p>HackViolet, VTHacks twice, and HooHacks.</p></li>
+      </ul>
+    </div>
+    <div class="edu">
+      <h3>Education</h3>
+      <ul class="jobs" role="list">
+        <li><h4>George Mason University</h4><p class="when">Information Technology, class of 2028</p></li>
+        <li><h4>Northern Virginia Community College</h4><p class="when">Associate of Science in Information Technology, May 2026</p></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- ============ WORK ============ -->
-<section class="section" id="work">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow"><span class="idx">01</span> // Selected work</p>
-      <h2>Things I scoped, shipped, and can talk about honestly.</h2>
-      <p>Each one started as a written spec before any code. Here's what it does, how it came together, and what I'd change — including the parts that didn't go to plan.</p>
-    </div>
-
-    <div class="work-grid co-lead">
-
-      <!-- Spotify (co-lead) -->
-      <article class="card reveal" data-href="https://github.com/nthaison20/spotify-recommender">
-        <div class="card-top">
-          <span class="kind">AI-assisted app</span>
-          <span class="tag-lead">Lead project</span>
-        </div>
-        <h3>Spotify Recommender</h3>
-        <p class="one-line">A music app where Claude is the interface — you talk, it recommends, plays, and learns.</p>
-
-        <div class="field">
-          <p class="label">The problem</p>
-          <p>Spotify's own recommendations flatten toward the popular. I wanted a real dial between "more of what I like" and "show me something genuinely new" — backed by something that actually learns from my feedback.</p>
-        </div>
-        <div class="field">
-          <p class="label">Built</p>
-          <p>You ask in plain language — "something chill but not stuff I've heard" — and Claude runs a tool-use loop: searching Spotify, calling my recommendation engine, recording likes and dislikes, then showing playable cards. I wrote the engine from scratch: a weighted genre "taste fingerprint," Safe vs Discovery modes, anchor-song blending, and a SQLite layer that learns from likes, skips, and saves.</p>
-        </div>
-        <div class="change">
-          <p class="label">What I'd change</p>
-          <p>Partway in, Spotify deprecated the audio-features and recommendation endpoints my design depended on, and I had to re-architect the whole engine around what was left. I'd now verify every endpoint I lean on before designing around it — that rebuild was avoidable.</p>
-        </div>
-
-        <div class="chips">
-          <span class="chip">Python</span><span class="chip">Flask</span><span class="chip">Anthropic API</span><span class="chip">SQLite</span><span class="chip">Spotify Web API</span>
-        </div>
-        <div class="card-links">
-          <a class="lnk" href="https://github.com/nthaison20/spotify-recommender" target="_blank" rel="noopener">Code + changelog ↗</a>
-          <span class="local-note">Runs locally on my machine</span>
-        </div>
-      </article>
-
-      <!-- Resume Revisor (co-lead) -->
-      <article class="card reveal" data-href="https://resumerevisor.netlify.app">
-        <div class="card-top">
-          <span class="kind">Full-stack AI app</span>
-          <span class="tag-lead">Lead project</span>
-        </div>
-        <h3>Resume Revisor</h3>
-        <p class="one-line">Tailors your resume to a specific job, with ATS scoring and a before/after view.</p>
-
-        <div class="field">
-          <p class="label">The problem</p>
-          <p>Most students don't know what ATS filters screen for, so strong people get cut before a human ever reads them. This gives them a fairer first pass.</p>
-        </div>
-        <div class="field">
-          <p class="label">Built</p>
-          <p>A full-stack web app that rewrites a resume against a job description using the Anthropic API — with ATS match scoring, a section-by-section before/after comparison, saved accounts, and one-click PDF export. Spec first, then five sequenced phases: auth, upload/parse, AI rewrite, comparison + scoring, export.</p>
-        </div>
-        <div class="change">
-          <p class="label">What I'd change</p>
-          <p>I deferred constraint controls — "keep my tone," "don't touch my bullet structure" — to ship v1 faster. Rebuilding, I'd handle messy real-world PDF formatting earlier; that's where parsing got fragile.</p>
-        </div>
-
-        <div class="chips">
-          <span class="chip">Next.js</span><span class="chip">Supabase</span><span class="chip">Anthropic API</span><span class="chip">Vercel</span>
-        </div>
-        <div class="card-links">
-          <a class="lnk" href="https://resumerevisor.netlify.app" target="_blank" rel="noopener">View live app ↗</a>
-          <!-- Optional: add GitHub link here -->
-        </div>
-      </article>
-
-      <!-- Formula Retro GP (third) -->
-      <article class="card third reveal" data-href="https://capstoneprojectite170.netlify.app/projects/formula-retro-gp/">
-        <div class="card-top">
-          <span class="kind">Game · built from scratch</span>
-        </div>
-        <h3>Formula Retro GP</h3>
-        <p class="one-line">A retro pseudo-3D F1 arcade racer in vanilla JavaScript and Canvas 2D — no frameworks, no build step.</p>
-
-        <div class="field">
-          <p class="label">Built</p>
-          <p>A full championship season with AI opponents, split-screen two-player, and a CRT post-processing effect — all hand-built. I wrote a PRD and a five-phase plan before the enhancement work: handling rebalance, longer tracks, championship mode, and hand-placed pixel-art sprites.</p>
-        </div>
-        <div class="change">
-          <p class="label">What I'd change</p>
-          <p>It began as one giant file, and I paid for that when I restructured into modules mid-project. Next time I'd settle the architecture before adding features.</p>
-        </div>
-
-        <div class="chips">
-          <span class="chip">JavaScript</span><span class="chip">Canvas 2D</span><span class="chip">No framework</span>
-        </div>
-        <div class="card-links">
-          <a class="lnk" href="https://capstoneprojectite170.netlify.app/projects/formula-retro-gp/" target="_blank" rel="noopener">Play the game ↗</a>
-        </div>
-      </article>
-
-    </div>
+<!-- ============ BADGE ============ -->
+<section id="badge">
+  <div class="intro tight">
+    <h2>22 apps and five buttons</h2>
+    <p>The badge is a Pimoroni Tufty 2350, a small computer with a color screen. I love retro stuff, so I wanted it to feel like an earlier age of tech. AI and I looked at old interfaces and worked out how each app would have looked back then.</p>
+    <p class="made">Made with MicroPython, C, Cloudflare Workers and a Linux home server</p>
   </div>
+  <div class="icons" role="img" aria-label="The pixel icons of all 22 apps">
+    <i class="ico k0"></i><i class="ico k1"></i><i class="ico k2"></i><i class="ico k3"></i><i class="ico k4"></i><i class="ico k5"></i><i class="ico k6"></i><i class="ico k7"></i><i class="ico k8"></i><i class="ico k9"></i><i class="ico k10"></i><i class="ico k11"></i><i class="ico k12"></i><i class="ico k13"></i><i class="ico k14"></i><i class="ico k15"></i><i class="ico k16"></i><i class="ico k17"></i><i class="ico k18"></i><i class="ico k19"></i><i class="ico k20"></i><i class="ico k21"></i>
+  </div>
+
+  <article class="paper sheet" id="contrail">
+    <h3 class="label">Contrail</h3><i class="ico side k0" aria-hidden="true"></i>
+    <figure class="print"><img src="assets/badge/contrail-radar.webp" width="960" height="720" loading="lazy" alt="Contrail’s radar screen: small planes around a green dial, with an Emirates A380 selected" /><figcaption>The radar, with sample data from around London.</figcaption></figure>
+    <div class="copy">
+      <p class="lead">It shows me the planes flying nearby.</p>
+      <p>It can tell me what a plane is, where it’s going and how high it is. It also points out the rare ones.</p>
+      <p class="links"><a class="btn" href="#device" data-open="0">Try Contrail on the badge</a></p>
+      <h4>Where the data comes from</h4>
+      <ul class="flow" role="list">
+        <li><b>Planes</b><span>Public plane database</span><i aria-hidden="true">→</i><span class="sr">to</span><span>Badge</span></li>
+        <li><b>Routes</b><span>My cloud relay</span><i aria-hidden="true">→</i><span class="sr">to</span><span>Badge</span></li>
+        <li><b>Rare planes</b><span>My home server</span><i aria-hidden="true">→</i><span class="sr">to</span><span>My cloud relay</span><i aria-hidden="true">→</i><span class="sr">to</span><span>Badge</span></li>
+      </ul>
+    </div>
+    <div class="wrong"><h4>What went wrong</h4><p>The plane database blocks requests from Cloudflare, where my relay runs. So the badge gets the planes itself, and the relay only does the parts it’s allowed to.</p></div>
+  </article>
+
+  <article class="paper sheet" id="roadwatch">
+    <h3 class="label">Roadwatch</h3><i class="ico side k1" aria-hidden="true"></i>
+    <figure class="print"><img src="assets/badge/roadwatch.webp" width="960" height="720" loading="lazy" alt="Roadwatch’s road screen: a strip map of I-66 with two incidents marked, and details of a crash below it" /><figcaption>The road screen, with sample incidents.</figcaption></figure>
+    <div class="copy">
+      <p class="lead">It shows me what’s happening on I-66.</p>
+      <p>The badge gets accidents and closed lanes from VDOT, the state’s road agency, and pictures from 38 traffic cameras. It can also play a camera’s live video, at a little under one picture a second.</p>
+      <p class="links"><a class="btn" href="#device" data-open="1">Try Roadwatch on the badge</a></p>
+    </div>
+    <div class="wrong"><h4>What went wrong</h4><p>I tried a version with faster cameras and new controls. It had problems once I used it, so two days later I went back to the one that worked.</p></div>
+  </article>
 </section>
 
-<!-- ============ MENTORING ============ -->
-<section class="section" id="mentoring">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow"><span class="idx">02</span> // Mentoring &amp; community</p>
-      <h2>The other half of the work: teaching people who aren't technical.</h2>
-      <p>The instinct is the same whether I'm writing a tool or standing in front of a class — make technology usable by people who didn't build it.</p>
-    </div>
-
-    <div class="mentor-grid">
-      <div class="mentor reveal">
-        <div class="role">
-          <h3>STEM Mentor — Stemality</h3>
-          <span class="meta">1 year · 50+ students · ages 5–15</span>
-        </div>
-        <p>I've worked with 50+ students across three workshop tracks — 3D printing and design, retro gaming, and VEX GO robotics. In the printing workshops I walk groups of 10–15 through Tinkercad, from a blank screen to a model they can actually print on a Bambu Lab printer. The hard part is never the printer — it's explaining a spatial, technical idea to a five-year-old and a fifteen-year-old in the same room, and reading the faces to catch who's lost before they check out.</p>
-        <p class="pullquote">My job isn't done when the print works — it's done when a kid can explain to the next kid how they made it.</p>
-        <p>The retro gaming workshop closes a loop for me — I built my own retro racing game from scratch, and now I get to show kids how the games they love actually work.</p>
-      </div>
-
-      <div class="mentor reveal">
-        <div class="role">
-          <h3>Youth Soccer Coach — NVSC</h3>
-          <span class="meta">Club community</span>
-        </div>
-        <p>I played club soccer at NVSC growing up — now I coach there, and still play pickup whenever I can. It's the same skill as the workshops in a different setting: translating "what to do" into "why," keeping a group engaged, meeting each kid where they are, and getting everyone a little better.</p>
-      </div>
-    </div>
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="intro">
+    <h2>Other things I’ve made</h2>
+    <p><strong>How I use AI:</strong> for all of these, and the badge too, I decide what to build, design how it works, test it and fix what’s wrong. AI writes much of the code.</p>
   </div>
-</section>
 
-<!-- ============ PROCESS ============ -->
-<section class="section" id="process">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow"><span class="idx">03</span> // How I work</p>
-      <h2>Spec first. Build iteratively. Hand it off so it survives me.</h2>
+  <article class="paper sheet" id="desk-radio">
+    <h3 class="label">Desk Radio</h3><i class="ico side k2" aria-hidden="true"></i>
+    <figure class="print"><img class="crop" src="assets/desk-radio.webp" width="560" height="756" loading="lazy" alt="Desk Radio’s map: an amber pixel world map covered in dots, one for each place with radio stations" /></figure>
+    <div class="copy">
+      <p class="lead">Radio stations from around the world, on a pixel map.</p>
+      <p>Pick a country, pick a station, and it plays on your phone or computer. The page is served by a small computer I keep at home.</p>
+      <p class="made">Made with Python and JavaScript</p>
+      <p class="links"><a class="btn" href="#device" data-open="2">Try Desk Radio on the badge</a> <a href="https://github.com/nthaison20/desk-radio" target="_blank" rel="noopener">Desk Radio code on GitHub<span class="sr"> (opens in a new tab)</span></a></p>
     </div>
+  </article>
 
-    <div class="steps reveal">
-      <div class="step">
-        <p class="num">Step 01</p>
-        <h3>Scope before code</h3>
-        <p>Every project starts with a one-page spec — problem, success criteria, scope, constraints, plan. No building until the plan holds up.</p>
-      </div>
-      <div class="step">
-        <p class="num">Step 02</p>
-        <h3>Work AI-native</h3>
-        <p>I use AI tools as part of the build process — in defined phases with explicit gates, so progress is legible and reviewable, not a black box.</p>
-      </div>
-      <div class="step">
-        <p class="num">Step 03</p>
-        <h3>Hand off cleanly</h3>
-        <p>I plan for the handoff from the start. The goal isn't a working demo — it's something someone else can own and keep running after I'm gone.</p>
-      </div>
+  <article class="paper sheet no-print" id="spotify">
+    <h3 class="label">Spotify Recommender</h3><i class="ico side k14" aria-hidden="true"></i>
+    <div class="copy">
+      <p class="lead">A music app you talk to.</p>
+      <p>Ask for “something chill but not stuff I’ve heard.” It searches Spotify, suggests songs and learns from what you like, skip and save. You can ask for safe picks or something completely new.</p>
+      <p class="made">Made with Python, Flask, the Claude API, SQLite and the Spotify API</p>
+      <p class="links"><a href="https://github.com/nthaison20/spotify-recommender" target="_blank" rel="noopener">Recommender code on GitHub<span class="sr"> (opens in a new tab)</span></a></p>
     </div>
-  </div>
+    <div class="wrong"><h4>What went wrong</h4><p>Spotify had shut off features my design depended on, so I had to rethink how it picks songs. Now I check that a service still offers what I need before I plan around it.</p></div>
+  </article>
+
+  <article class="paper sheet" id="formula">
+    <h3 class="label">Formula Retro GP</h3><i class="ico side k13" aria-hidden="true"></i>
+    <figure class="print"><img src="assets/formula-retro-gp.webp" width="640" height="400" loading="lazy" alt="Formula Retro GP during a race" /></figure>
+    <div class="copy">
+      <p class="lead">A retro racing game that runs in your browser.</p>
+      <p>Race a full season against computer drivers, or split the screen and race a friend.</p>
+      <p class="made">Made with JavaScript and Canvas</p>
+      <p class="links"><a class="btn" href="https://capstoneprojectite170.netlify.app/projects/formula-retro-gp/" target="_blank" rel="noopener">Play Formula Retro GP<span class="sr"> (opens in a new tab)</span></a></p>
+    </div>
+    <div class="wrong"><h4>What went wrong</h4><p>It started as one giant file, and I had to split it up halfway through. Next time I’d plan the structure before adding features.</p></div>
+  </article>
+
+  <!-- Hides itself 3 months after data-updated. Change both the date and the text when you update it. -->
+  <aside class="bench" data-updated="2026-12-22" aria-labelledby="bench-title">
+    <h3 class="label" id="bench-title">On the bench</h3><i class="ico side k4" aria-hidden="true"></i>
+    <p><strong>NFL play vision, December 2026.</strong> It watches a TV clip of a pass play, follows the players and predicts who gets the ball. The results are early and I’m still testing.</p>
+  </aside>
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section class="section" id="contact">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow"><span class="idx">04</span> // Get in touch</p>
-      <h2>Let's talk.</h2>
-      <p style="margin-left:auto;margin-right:auto;">Open to early-career software and applied-tech roles — building, teaching, or both.</p>
-    </div>
-    <div class="contact-links reveal">
-      <a class="btn btn-primary" href="mailto:nthaison20@gmail.com">Email me</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/thaison-nguyen/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn btn-ghost" href="https://github.com/nthaison20" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
+<section id="contact" class="contact">
+  <h2>Hiring for summer 2027? Say hi.</h2>
+  <i class="ico side k12" aria-hidden="true"></i>
+  <p class="links"><a class="btn" href="mailto:nthaison20@gmail.com">Email me</a> <a class="btn" href="https://www.linkedin.com/in/thaison-nguyen/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a> <a class="btn" href="https://github.com/nthaison20" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in a new tab)</span></a></p>
 </section>
 </main>
 
-<footer class="foot">
-  <div class="foot-inner">
-    <span>© 2026 Thaison Nguyen</span>
-    <span>Built spec-first · Northern Virginia</span>
-  </div>
+<div class="runway" aria-hidden="true"><i class="plane"></i></div>
+
+<footer>
+  <p>© 2026 Thaison Nguyen</p>
+  <p>Plane data: <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi<span class="sr"> (opens in a new tab)</span></a>. Flight routes: <a href="https://github.com/vradarserver/standing-data" target="_blank" rel="noopener">Virtual Radar Server<span class="sr"> (opens in a new tab)</span></a>. Road data: VDOT. Radio stations: <a href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser<span class="sr"> (opens in a new tab)</span></a>. Map outlines: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth<span class="sr"> (opens in a new tab)</span></a>.</p>
 </footer>
 
-<script>
-  // Scroll reveal — respects reduced-motion via CSS fallback
-  (function(){
-    var els = document.querySelectorAll('.reveal');
-    if(!('IntersectionObserver' in window)){
-      els.forEach(function(e){e.classList.add('in');});
-      return;
-    }
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    },{threshold:.12});
-    els.forEach(function(e){io.observe(e);});
-  })();
-
-  // Clickable work cards — whole card opens the project; inner links keep their own targets.
-  // Keyboard users already reach the same URL via the card's visible link, so no extra tab stop.
-  (function(){
-    document.querySelectorAll('.card[data-href]').forEach(function(card){
-      card.addEventListener('click', function(e){
-        if (e.target.closest('a')) return;
-        var sel = window.getSelection();
-        if (sel && sel.toString()) return;
-        window.open(card.getAttribute('data-href'), '_blank', 'noopener');
-      });
-    });
-  })();
-
-  // Theme toggle — persists choice; follows system until the visitor picks one
-  (function(){
-    var btn = document.getElementById('theme-toggle');
-    if(!btn) return;
-    var root = document.documentElement;
-    function setLabel(){
-      var dark = root.getAttribute('data-theme') === 'dark';
-      btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-    }
-    setLabel();
-    btn.addEventListener('click', function(){
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch(e){}
-      setLabel();
-    });
-    if (window.matchMedia) {
-      var mq = matchMedia('(prefers-color-scheme: dark)');
-      var onSystemChange = function(e){
-        var stored = null;
-        try { stored = localStorage.getItem('theme'); } catch(err){}
-        if (stored !== 'light' && stored !== 'dark') {
-          root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
-          setLabel();
-        }
-      };
-      if (mq.addEventListener) { mq.addEventListener('change', onSystemChange); }
-      else if (mq.addListener) { mq.addListener(onSystemChange); }
-    }
-  })();
-</script>
+<script src="badge.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

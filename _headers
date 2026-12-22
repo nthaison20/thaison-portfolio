@@ -1,0 +1,11 @@
+# Security rules Netlify sends with every page. Test after any change: a new outside
+# service (font, picture, radio station) is blocked until its address is added here.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; media-src https://kexp.streamguys1.com https://stream.radioparadise.com https://stream0.wfmu.org https://*.srg-ssr.ch https://st01.sslstream.dlf.de https://*.rndfnk.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
