@@ -43,7 +43,7 @@
 (function () {
   var wide = window.matchMedia("(min-width: 75em)"), calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   var STEP = 4, NS = "http://www.w3.org/2000/svg";
-  var layer = null, trail, plane, dots, stops, whole = 0, at = 0, goal = 0, sm = 0, movers = [], back = false, frame = 0, last = 0;
+  var layer = null, trail, plane, dots, stops, whole = 0, at = 0, goal = 0, sm = 0, movers = [], back = false, frame = 0, last = 0, width = 0;
 
   function box(q) {
     var r = document.querySelector(q).getBoundingClientRect(), x = window.scrollX, y = window.scrollY;
@@ -76,6 +76,28 @@
     to(W - 34, tag.y + 20); to(right - 60, run.y); to(left + 330, run.y);
     return p;
   }
+  // Phones and tablets have no space beside the paper, so the plane crosses in the gaps between sections
+  // and stays off the screen the rest of the time. The third number is how far down the page you are when it gets there.
+  function planSmall(W) {
+    var p = [], side = 1, badge = box(".case"), bench = document.querySelector(".bench"), last = box(bench.hidden ? "#formula" : ".bench"), run = box(".runway");
+    function to(x, y, key) { p.push([x, y, key]); }
+    function cross(y, tilt) {
+      var near = side > 0 ? W + 30 : -30, far = side > 0 ? W + 160 : -160;   // the far points keep the line level at the screen's edge
+      to(far, y - tilt, y - 200); to(near, y - tilt, y - 150); to(W / 2, y, y); to(W - near, y + tilt, y + 150); to(W - far, y + tilt, y + 200); side = -side;
+    }
+    function between(a, b) { return (box(a).b + box(b).t) / 2; }
+    to(badge.x, badge.b - 60); to(badge.r - 30, badge.b - 50); to(W + 60, badge.b - 60);
+    cross(between(".fine", "#experience h2"), 6);
+    cross(between(".people", "#badge h2"), 6);
+    cross(box("#contrail").t - 92, 40);
+    cross(box("#contrail").b + 30, 4);
+    cross(between("#roadwatch", "#projects h2"), 6);
+    cross(box("#spotify").t - 100, 34);
+    cross(box("#spotify").b + 30, 4);
+    cross((last.b + box(".contact h2").t) / 2, 6);
+    to(W + 160, run.y - 8); to(W + 30, run.y - 8); to(W * 0.7, run.y); to(W * 0.34, run.y);
+    return p;
+  }
   // ---- the scenes ----
   function wrap(v, n) { return ((v % n) + n) % n; }
   function band(cls, t, h) { var e = document.createElement("div"); e.className = "band " + cls; e.style.top = t + "px"; e.style.height = h + "px"; layer.append(e); return e; }
@@ -86,43 +108,45 @@
   function drive(home, n, W, from, speed, y) {   // left to right, or right to left for a negative speed
     thing(home, n, function (s) { return "translate(" + Math.round(wrap(from * W + s * speed, W + 200) - 100) + "px," + y + "px)" + (speed < 0 ? " scaleX(-1)" : ""); });
   }
-  function scenes(W) {
+  function scenes(W, small) {   // beside the paper on wide screens, in the gap above it on small ones
     movers = [];
     var c = box("#contrail"), r = box("#roadwatch"), d = box("#desk-radio"), n = box("#spotify"), f = box("#formula"), S = c.r;
     // Contrail: radar rings around the icon, with a sweep
-    var i = box("#contrail .side"), top = c.t - 40, dial = band("fade", top, c.b - top + 60), svg = el("svg"), rings = el("g", "radar"), X = Math.round(i.x - S + 20), Y = Math.round(i.y - top);
-    for (var q = 110; q < 700; q += 90) { var o = el("circle"); o.setAttribute("cx", X); o.setAttribute("cy", Y); o.setAttribute("r", q); rings.append(o); }
+    var i = box("#contrail .side"), top = c.t - (small ? 176 : 40), dial = band("fade", top, small ? 236 : c.b - top + 60), svg = el("svg"), rings = el("g", "radar"), shift = small ? 0 : S - 20, X = Math.round(i.x - shift), Y = Math.round(i.y - top);
+    for (var q = small ? 70 : 110; q < 700; q += small ? 48 : 90) { var o = el("circle"); o.setAttribute("cx", X); o.setAttribute("cy", Y); o.setAttribute("r", q); rings.append(o); }
     rings.append(el("path", "", "M" + (X - 700) + " " + Y + "h1400M" + X + " " + (Y - 700) + "v1400"));
     var beam = el("path", "", "M0 0L-34 -640L34 -640Z"); beam.style.fill = "#9df0b8"; beam.style.stroke = "none"; rings.append(beam);
-    svg.append(rings); dial.style.left = S - 20 + "px"; dial.append(svg);
+    svg.append(rings); dial.style.left = shift + "px"; dial.append(svg);
     movers.push(function (s) { beam.setAttribute("transform", "translate(" + X + " " + Y + ") rotate(" + (s * 0.22 % 360).toFixed(1) + ")"); });
     // Roadwatch: I-66, both ways
-    var road = band("road", r.t + 236, 120);
-    [[0, 0.02, 0.9], [3, 0.27, 0.9], [4, 0.5, 0.9], [2, 0.78, 0.9]].forEach(function (a) { drive(road, a[0], W, a[1], a[2], 69); });
-    [[1, 0.1, -0.7], [2, 0.36, -0.7], [0, 0.62, -0.7], [4, 0.86, -0.7]].forEach(function (a) { drive(road, a[0], W, a[1], a[2], 15); });
+    var road = band("road", r.t + (small ? -120 : 236), 120);
+    [[0, 0.02, 0.9], [3, 0.27, 0.9], [4, 0.5, 0.9], [2, 0.78, 0.9]].forEach(function (a, k) { if (small && k % 2) return; drive(road, a[0], W, a[1], a[2], 69); });
+    [[1, 0.1, -0.7], [2, 0.36, -0.7], [0, 0.62, -0.7], [4, 0.86, -0.7]].forEach(function (a, k) { if (small && k % 2) return; drive(road, a[0], W, a[1], a[2], 15); });
     // Desk Radio: a sound meter in the radio's amber
-    var meter = document.createElement("canvas"), g = meter.getContext("2d"); meter.width = W; meter.height = 180;
-    band("", d.b - 180, 180).append(meter);
+    var meter = document.createElement("canvas"), g = meter.getContext("2d"), tallest = small ? 7 : 12; meter.width = W; meter.height = 180;
+    band("", (small ? d.t : d.b) - 180, 180).append(meter);
     movers.push(function (s) {
       g.clearRect(0, 0, W, 180);
       for (var k = 0; k * 24 < W; k++) {
-        if (k * 24 > d.l + 10 && k * 24 < d.r - 40) continue;   // under the paper
-        var high = 1 + Math.round(12 * Math.abs(Math.sin(k * 0.9 + s * 0.013) * 0.55 + Math.sin(k * 0.37 - s * 0.021) * 0.45));
+        if (!small && k * 24 > d.l + 10 && k * 24 < d.r - 40) continue;   // under the paper
+        var high = 1 + Math.round(tallest * Math.abs(Math.sin(k * 0.9 + s * 0.013) * 0.55 + Math.sin(k * 0.37 - s * 0.021) * 0.45));
         for (var j = 0; j < high; j++) { g.fillStyle = j === high - 1 ? "#ffe08a" : "#f2a900"; g.fillRect(k * 24 + 3, 171 - j * 13, 18, 9); }
       }
     });
     // Spotify Recommender: notes float up
-    var air = band("fade", n.t - 30, n.b - n.t + 60), tall = n.b - n.t + 120;
-    [[S + 40, 0], [S + 130, 0.36], [S + 80, 0.68], [n.l - 60, 0.2], [n.l - 95, 0.72], [S + 230, 0.86], [S + 300, 0.25]].forEach(function (a, k) {
+    var air = band("fade", n.t - (small ? 176 : 30), small ? 236 : n.b - n.t + 60), tall = small ? 296 : n.b - n.t + 120;
+    (small ? [[W * 0.06, 0], [W * 0.24, 0.6], [W * 0.42, 0.25], [W * 0.58, 0.8], [W * 0.8, 0.45]] : [[S + 40, 0], [S + 130, 0.36], [S + 80, 0.68], [n.l - 60, 0.2], [n.l - 95, 0.72], [S + 230, 0.86], [S + 300, 0.25]]).forEach(function (a, k) {
       thing(air, 8 + k % 2, function (s) { var y = wrap(a[1] * tall - s * 0.35, tall); return "translate(" + Math.round(a[0] + Math.sin(y / 40 + k) * 10) + "px," + Math.round(y - 60) + "px)"; });
     });
     // Formula Retro GP: a race
-    var track = band("track", f.t + 236, 132);
+    var track = band("track", f.t + (small ? -132 : 236), 132);
     [[5, 0.05, 2.1, 16], [6, 0.3, 1.8, 69], [7, 0.55, 1.95, 16], [5, 0.7, 1.7, 69]].forEach(function (a) { drive(track, a[0], W, a[1], a[2], a[3]); });
     // NFL play vision: a play on a chalkboard, with the pass drawn as you arrive
     if (!document.querySelector(".bench").hidden) {
       var b = box(".bench"), play = el("svg", "play"), pass;
-      play.style.left = Math.round((b.r + S) / 2 - 100) + "px"; play.style.top = Math.round(b.y - 70) + "px";
+      play.setAttribute("viewBox", "0 0 230 150");
+      play.style.left = Math.round(small ? b.l : (b.r + S) / 2 - 100) + "px"; play.style.top = Math.round(small ? b.t - 158 : b.y - 70) + "px";
+      if (small) play.style.width = Math.min(230, b.r - b.l - 104) + "px";
       [[42, 96], [71, 96], [100, 96], [129, 96], [158, 96], [100, 130], [14, 96]].forEach(function (a) { var o = el("circle"); o.setAttribute("cx", a[0]); o.setAttribute("cy", a[1]); o.setAttribute("r", 9); play.append(o); });
       play.append(el("path", "", [[49, 60], [78, 60], [107, 60], [136, 60], [186, 46], [28, 40]].map(function (a) { return "M" + a[0] + " " + a[1] + "l14 14m0 -14l-14 14"; }).join("")));
       var man = el("circle", "pick"); man.setAttribute("cx", 212); man.setAttribute("cy", 96); man.setAttribute("r", 9); play.append(man);
@@ -147,12 +171,11 @@
 
   function build() {
     if (layer) { layer.remove(); layer = null; }
-    document.body.classList.toggle("flying", wide.matches);
-    if (!wide.matches) return;
-    var W = document.documentElement.clientWidth, p = plan(W), parts = curve(p), d = "M" + parts[0].slice(0, 2).join(" ") + parts.map(function (c) { return "C" + c.slice(2).join(" "); }).join("");
+    document.body.classList.add("flying");
+    var W = width = document.documentElement.clientWidth, small = !wide.matches, p = small ? planSmall(W) : plan(W), parts = curve(p), d = "M" + parts[0].slice(0, 2).join(" ") + parts.map(function (c) { return "C" + c.slice(2).join(" "); }).join("");
     layer = document.createElement("div"); layer.className = "route"; layer.setAttribute("aria-hidden", "true");
     layer.style.width = W + "px"; layer.style.height = box(".runway").b + "px";
-    document.body.append(layer); scenes(W);
+    document.body.append(layer); scenes(W, small);
     var svg = el("svg"), line = el("path", "plan", d);
     trail = el("path", "trail", d); plane = document.createElement("div"); plane.className = "plane";
     svg.append(line, trail); layer.append(svg, plane);
@@ -167,7 +190,7 @@
         while (dots.length * STEP <= len + step) { var part = (dots.length * STEP - len) / step; dots.push([x + (nx - x) * part, y + (ny - y) * part]); }
         len += step; x = nx; y = ny;
       }
-      key = Math.max(key + 45, p[i + 1][1]); stops.push([key, len]);
+      key = Math.max(key + 45, p[i + 1][2] || p[i + 1][1]); stops.push([key, len]);
     });
     whole = len; trail.setAttribute("pathLength", whole);
     stops[stops.length - 1][0] = Math.max(key, document.documentElement.scrollHeight - 12);   // roll out until the very end
@@ -206,7 +229,8 @@
   var later = 0;
   function rebuild() { clearTimeout(later); later = setTimeout(build, 150); }
   window.addEventListener("scroll", go, { passive: true });
-  window.addEventListener("resize", rebuild);
+  // a phone's address bar sliding away changes only the height, which needs no rebuild
+  window.addEventListener("resize", function () { if (document.documentElement.clientWidth !== width) rebuild(); else go(); });
   calm.addEventListener("change", rebuild);
   if (window.ResizeObserver) new ResizeObserver(rebuild).observe(document.querySelector("main")); else rebuild();
 })();

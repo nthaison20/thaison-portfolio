@@ -138,17 +138,26 @@ section { scroll-margin-top: var(--s3); }
 .k0 { --k: 0; } .k1 { --k: 1; } .k2 { --k: 2; } .k3 { --k: 3; } .k4 { --k: 4; } .k5 { --k: 5; } .k6 { --k: 6; } .k7 { --k: 7; } .k8 { --k: 8; } .k9 { --k: 9; } .k10 { --k: 10; } .k11 { --k: 11; } .k12 { --k: 12; } .k13 { --k: 13; } .k14 { --k: 14; } .k15 { --k: 15; } .k16 { --k: 16; } .k17 { --k: 17; } .k18 { --k: 18; } .k19 { --k: 19; } .k20 { --k: 20; } .k21 { --k: 21; }
 @keyframes frames { to { background-position-x: calc(-8 * var(--size)); } }
 .ico.play { animation: frames 1s steps(8) 4; }
-.ico:hover { animation: frames 1s steps(8) infinite; }
+@media (hover: hover) { .ico:hover { animation: frames 1s steps(8) infinite; } }
 .icons { display: grid; grid-template-columns: repeat(auto-fill, 48px); gap: var(--s1); margin-bottom: 6.5rem; }
 .icons .play { animation-iteration-count: 2; animation-delay: calc(var(--k) * 70ms); }
 @media (min-width: 47.5em) { .icons { grid-template-columns: repeat(11, 48px); gap: var(--s2); } }
 @media (min-width: 71em) { .icons { grid-template-columns: repeat(11, 96px); gap: var(--s1) 0; } .icons .ico { --size: 96px; } }
 
-/* One big icon in the space beside each sheet, on screens wide enough to have that space */
+/* One big icon for each sheet: beside it on wide screens, standing on its top edge on small ones, with the scene behind it */
 .sheet, .bench, .contact { position: relative; }
 .side { display: none; position: absolute; top: 0; left: calc(56.25rem + 1.75rem); }
-@media (min-width: 67.5em) { .side { display: block; --size: 96px; } }
-@media (min-width: 75em) { .side { --size: 144px; left: calc(56.25rem + min((50vw - 23rem - 144px) / 2, 4rem)); } }
+@media screen and (max-width: 74.99em) {
+  .side { display: block; --size: 96px; top: auto; left: auto; right: .75rem; bottom: 100%; }
+  .people .side { display: none; }   /* Dash Bot walks there */
+  .contact .side { bottom: calc(100% - var(--s3)); }
+  article.sheet { margin-top: 11rem; }
+  .sheet > .label { z-index: 1; }
+  .bench { margin-top: 13rem; max-width: 56.25rem; }
+  .bench p { max-width: 40rem; }
+}
+@media screen and (max-width: 28em) { #spotify .side { bottom: calc(100% + 18px); } }   /* the long label reaches the icon, so it stands on the label */
+@media (min-width: 75em) { .side { display: block; --size: 144px; left: calc(56.25rem + min((50vw - 23rem - 144px) / 2, 4rem)); } }
 @media (min-width: 100em) { .side { --size: 192px; left: calc(56.25rem + 4.5rem); } }
 
 /* The plane and its contrail (script.js draws them). They sit on the mat, under the paper. */
@@ -161,6 +170,7 @@ section { scroll-margin-top: var(--s3); }
 
 /* Scenes on the mat behind the paper, one for each project. script.js moves them with the scroll. */
 .band { position: absolute; left: 0; width: 100%; overflow: hidden; }
+.band canvas { display: block; image-rendering: pixelated; }
 .fade { -webkit-mask-image: linear-gradient(transparent, #000 56px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(transparent, #000 56px, #000 calc(100% - 56px), transparent); }
 .thing { position: absolute; left: 0; top: 0; width: 96px; height: 48px; image-rendering: pixelated; background: url("assets/badge/scene.webp") 0 0 / 960px 48px no-repeat; will-change: transform; }
 .road { background:
@@ -182,7 +192,7 @@ section { scroll-margin-top: var(--s3); }
 .runway { position: relative; z-index: -2; height: 96px; margin-bottom: var(--s3); color: #fff; background:
   repeating-linear-gradient(90deg, #fff 0 48px, transparent 48px 96px) 0 50% / calc(100% - max(12rem, 50vw - 24rem)) 4px no-repeat,
   linear-gradient(#fff, #fff) 0 6px / 100% 3px no-repeat, linear-gradient(#fff, #fff) 0 calc(100% - 6px) / 100% 3px no-repeat, #2b3133; }
-/* already landed where there is no room to fly */
+/* already landed if JavaScript is off */
 .runway .plane { left: 32%; top: 22px; transform: rotate(-90deg); }
 .flying .runway .plane { display: none; }
 .runway::before { content: "27"; position: absolute; right: max(6.5rem, 50vw - 29.5rem); top: 50%; font: 800 2.5rem/1 var(--strip); transform: translateY(-46%) rotate(-90deg); }
